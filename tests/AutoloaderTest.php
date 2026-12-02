@@ -35,7 +35,6 @@ test('global helper', function () {
 test('blueprints', function () {
     $autoloader = autoloader($this->dir);
     $blueprints = $autoloader->blueprints();
-    ray($blueprints)->purple();
 
     expect($blueprints)->toBeArray();
     expect($blueprints)->toHaveKey('files/touch');
@@ -166,6 +165,9 @@ test('snippets', function () {
     expect($snippets)->toHaveKey('sub/snippet2');
     expect($snippets['snippet1'])->toBeFile();
     expect($snippets['sub/snippet2'])->toBeFile();
+});
+test('Kirby renders a snippet registered by the fixture plugin', function () {
+    expect(snippet('snippet1', [], true))->toBe('snippet1');
 });
 test('templates', function () {
     $autoloader = autoloader($this->dir);

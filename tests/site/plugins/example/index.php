@@ -26,5 +26,4 @@ $a = autoloader(__DIR__)->toArray([
     ],
 ]);
 
-ray($a)->red();
 Kirby::plugin('bnomei/example', $a);
